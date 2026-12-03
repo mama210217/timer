@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="面试倒计时：支持自定义时长、提醒节点、独立响铃次数与音效设置">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>面试倒计时</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>面试倒计时</h1>
+        <p class="subtitle">专注每一分钟，把握面试节奏</p>
+      </div>
+      <button id="settingsToggle" class="chip" aria-expanded="false" aria-controls="settings">设置 ▾</button>
+    </header>
+
+    <main class="main">
+      <section class="dial" aria-label="倒计时显示">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-bg" cx="120" cy="120" r="106"></circle>
+          <circle id="ringProgress" class="ring-progress" cx="120" cy="120" r="106"></circle>
+        </svg>
+        <div id="time" class="time">05:00</div>
+      </section>
+
+      <section id="statusPanel" class="status-panel">
+        <div id="status" class="status" role="status" aria-live="polite">准备就绪 · 点击开始</div>
+        <div id="next" class="next">下一个提醒：02:00 ×3</div>
+      </section>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">开始</button>
+        <button id="resetBtn" class="btn">重置</button>
+        <button id="testBtn" class="btn">测试响铃</button>
+      </div>
+
+      <p class="shortcuts">空格 开始 / 暂停 · R 重置 · T 测试响铃</p>
+    </main>
+
+    <section id="settings" class="sheet" aria-hidden="true" aria-label="倒计时设置">
+      <div class="sheet-head">
+        <strong>倒计时设置</strong>
+        <button id="closeSettings" class="chip">收起 ▴</button>
+      </div>
+
+      <div class="field">
+        <label for="duration">总时长</label>
+        <div class="field-body">
+          <input id="duration" inputmode="decimal" autocomplete="off" value="5:00" aria-label="总时长">
+          <div class="presets">
+            <button type="button" data-preset="5">5 分</button>
+            <button type="button" data-preset="10">10 分</button>
+            <button type="button" data-preset="15">15 分</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reminders">提醒节点</label>
+        <div class="field-body">
+          <input id="reminders" inputmode="text" autocomplete="off" value="2:00=3, 1:00=3, 0:00=3" aria-label="提醒节点">
+          <p class="hint">剩余时间=次数，如 2:00=3；次数 1-10，默认 3</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="soundType">响铃音效</label>
+        <div class="field-body">
+          <select id="soundType" aria-label="响铃音效">
+            <option value="crisp" selected>清脆铛铛</option>
+            <option value="soft">柔和</option>
+          </select>
+          <span class="hint">默认：清脆铛铛</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">提示音</span>
+        <div class="field-body">
+          <div class="inline">
+            <button id="soundToggle" type="button" class="chip on" aria-pressed="true">提示音：开</button>
+            <select id="volume" aria-label="音量">
+              <option value="0">静音</option>
+              <option value="25">25%</option>
+              <option value="50">50%</option>
+              <option value="75" selected>75%</option>
+              <option value="100">100%</option>
+            </select>
+          </div>
+          <span class="hint">关闭后仅保留视觉提醒</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

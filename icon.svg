@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0b1220"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#1e40af" stroke-width="28"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#60a5fa" stroke-width="28"
+          stroke-linecap="round" stroke-dasharray="1118" stroke-dashoffset="280"
+          transform="rotate(-90 256 256)"/>
+  <text x="256" y="292" text-anchor="middle" font-family="sans-serif" font-size="132"
+        font-weight="700" fill="#ffffff">面</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "面试倒计时",
+  "short_name": "面试计时",
+  "description": "支持自定义时长、提醒节点、独立响铃次数与音效设置的面试倒计时",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
